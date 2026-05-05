@@ -165,8 +165,13 @@ const noOfQuestionsSkippedByUser = computed(() => {
 function endTest() {
   store.setTestStats(score.value, correctAnswers.value, wrongAnswers.value, noOfQuestionsSkippedByUser.value)
   navigateTo(
-    `/dashboard/test_series/GS/half_length_test/${testName}/analysis`
+    `/dashboard/test_series/GS/half_length_test/analysis`
   );
+}
+
+function handleAnomaly(payload) {
+  console.log("Anomaly detected: ", payload);
+  endTest();
 }
 </script>
 
@@ -235,6 +240,12 @@ function endTest() {
               <div class="radio-design"></div>
               <div class="label-text">{{ option.option_text }}</div>
             </label>
+          </div>
+        </div>
+
+        <div class="proctoring-cemara-container">
+          <div v-if="!showEndConfirmation">
+            <ProctoringCamera @anomaly="handleAnomaly"/>
           </div>
         </div>
 
@@ -489,6 +500,12 @@ main {
 .radio-input:checked ~ .label-text {
   color: var(--tertiary-color);
   font-weight: 600;
+}
+
+.proctoring-cemara-container{
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .btn-holder {

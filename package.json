@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.34",
     "@nuxt/fonts": "^0.14.0",
     "@nuxt/ui": "^4.4.0",
     "@nuxtjs/supabase": "^2.0.3",

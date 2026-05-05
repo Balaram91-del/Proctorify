@@ -15,6 +15,32 @@ function sidebarToggle() {
 
   localStorage.setItem("isSidebarOpen", isSidebarOpen.value);
 }
+
+const supabase = useSupabaseClient();
+const router = useRouter();
+
+const isLoading = ref(false);
+
+async function handleSignOut() {
+  isLoading.value = true;
+
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) throw error;
+
+    console.log("User signed out");
+
+    // ✅ Redirect to login page
+    router.push("/");
+
+  } catch (error) {
+    console.error("Sign out error:", err.message);
+    alert(err.message);
+  } finally {
+    isLoading.value = false;
+  }
+}
 </script>
 
 <template>
@@ -63,7 +89,7 @@ function sidebarToggle() {
             <i class="ri-customer-service-2-line"></i>
             Support
           </router-link>
-          <button>
+          <button @click="handleSignOut">
             <i class="ri-login-circle-line"></i>
             Log Out
           </button>
@@ -89,7 +115,7 @@ function sidebarToggle() {
           <!-- <UColorModeButton /> -->
           <UUser
             class="custom-user text-green"
-            name="John Doe"
+            name="Balaram Dora"
             description="Software Engineer"
             :avatar="{
               src: 'https://img.icons8.com/color/48/checked-user-male-skin-type-7.png',

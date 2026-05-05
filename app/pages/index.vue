@@ -72,7 +72,7 @@ function startCounters() {
       <nuxt-link to="/">HOME</nuxt-link>
       <!-- <nuxt-link to="/dashboard/projects">SERVICES</nuxt-link> -->
        <a href="#services">SERVICES</a>
-      <nuxt-link to="/dashboard/mentors">TESTS</nuxt-link>
+      <nuxt-link to="/dashboard/test_series/GS/full_length_test/testList">TESTS</nuxt-link>
       <nuxt-link to="/about">ABOUT US</nuxt-link>
     </menu>
     <div class="side-menu">

@@ -1,9 +1,8 @@
 <script setup>
-import RadioButton from "~/components/RadioButton.vue";
 </script>
 
 <template>
-  <div class="content-holder">
+  <!-- <div class="content-holder">
     <div v-if="showEndConfirmation" class="overlay backdrop-blur-2xl">
       <div class="confirmation-container">
         <h1>Are you sure you want to End the test ?</h1>
@@ -23,7 +22,8 @@ import RadioButton from "~/components/RadioButton.vue";
       <RadioButton />
       <DoughnutChart/>
     </div>
-  </div>
+  </div> -->
+  this is the notification page
 </template>
 
 <style scoped>

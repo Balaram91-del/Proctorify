@@ -4,6 +4,9 @@ export default defineNuxtConfig({
   modules: ["@nuxt/fonts", "@nuxt/ui","@pinia/nuxt","@nuxtjs/supabase"],
   css: ["@/assets/css/main.css"],
   devtools: { enabled: true },
+  ui: {
+    colorMode: false
+  },
   supabase: {
     redirect:false,
   }
